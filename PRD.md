@@ -76,7 +76,7 @@
 - 첫 10분(약 8~10레벨) 안에 재질 4종과 폭약 3종이 모두 등장하도록 곡선을 고정한다(TREND_REPORT §3.7 "첫 10분 콘텐츠 밀도" 대응).
 
 ### 2.3 세션 구조
-- 한 세션 = 6~9레벨(7~11분) + 결과 화면에서 `NEXT LEVEL` 1탭.
+- 한 세션 = 6–9레벨(7–11분) + 결과 화면에서 `NEXT LEVEL` 1탭.
 - 3레벨마다 코인 업그레이드 상점이 자연스럽게 끼어든다(강제 아님, 결과 화면 하단 배너).
 - 실패 3회 누적 시 `SKIP` 대신 **힌트 1회 무료**(약점에 깜빡이는 마커 2초) — 좌절 대신 다음 시도를 준다.
 
@@ -133,7 +133,7 @@
 
 ### 3.4 보호 블록 규칙
 - **표시:** 파란 방패 프레임 + 아이콘. `PROTECT` 카운터에 개수 표시. 레벨 시작 시 2초간 점멸.
-- **HP 100 고정**(업그레이드 시 +15%/lv). 충격마다 `damage = impactEnergy / toughness`만큼 감소.
+- **HP 100 고정**(업그레이드 시 +15%/lv). 충격마다 `damage = impactE / (toughness × 1200)`만큼 감소.
 - **무피해 헤일로:** 보호 블록 반경 24px에는 폭약을 붙일 수 없다(실수로 즉사하는 상황 방지). 배치 시 붉은 원으로 표시.
 - **직접 폭발 피해 ×2.0:** 보호물에 폭약을 붙이는 것 자체가 불가능하므로 실제로는 파편·낙하물 충돌로만 피해가 발생한다.
 - **HP 0 = 즉시 실패** (`PROTECTED LOST`). 화면 가장자리가 파랗게 번쩍이고 1탭 재시작. 잔해 코인은 지급.
@@ -274,11 +274,11 @@ damage   = impactE / (toughness * 1200)         // 0~100 스케일 정규화
 ```
 cleared         = 모든 코어 블록이 기준선 아래 (또는 이탈)
 chargeScore     = max(0, (parCharges - usedCharges) * 250)
-protectionScore = round(protectedHPavg * 5)          // 보호물 없으면 300
+protectionScore = protectedHPavg == null ? 0 : round(protectedHPavg * 5)
 timeBonus       = max(0, (targetTime - collapseTime) * 10)
 chainBonus      = chainCount * 60                    // 연쇄 유폭 1회당
 score           = (cleared ? 1000 : 0) + chargeScore + protectionScore + timeBonus + chainBonus
-stars           = 3 if cleared and protectedHPavg == 100 and usedCharges <= parCharges
+stars           = 3 if cleared and usedCharges <= parCharges and (protectedHPavg == null or protectedHPavg == 100)
                   2 if cleared and protectedHPavg >= 60
                   1 if cleared
 coins           = floor(rubbleMassCleared * 0.4) + (cleared ? 30 : 0) + stars * 15
@@ -310,7 +310,7 @@ coins           = floor(rubbleMassCleared * 0.4) + (cleared ? 30 : 0) + stars * 
 - **D1:** 오늘의 철거 1개 + 데일리 스탬프.
 - **D3:** 구역 3(철강 공장) 해금 → 성형폭약 공개(새 손맛).
 - **D7:** `Demolition Master` 칭호 + 크레인 스킨.
-- **세션 목표:** 6~9레벨(7~11분), 결과 화면 `NEXT` 1탭.
+- **세션 목표:** 6–9레벨(7–11분), 결과 화면 `NEXT` 1탭.
 - **오프라인:** 없음(퍼즐 게임에 부적합). 대신 "어제의 오늘의 철거 다시 보기" 1일 유예 제공.
 
 ---
@@ -326,7 +326,7 @@ coins           = floor(rubbleMassCleared * 0.4) + (cleared ? 30 : 0) + stars * 
 | VACUUM 내파 | 역방향 노이즈 스웰(0.4s 상승) → "퍽" 저음 팝 + 흡입 휘파람 |
 | 콘크리트 균열 | 필터 노이즈 크래클 + 낮은 우드 블록 |
 | 철골 휨 | 느린 톱니 글라이드 다운 + 리벳 팝 |
-| 유리 파손 | 8~12개의 높은 사인 블립(3~6kHz) 랜덤 + 유리알 굴림 |
+| 유리 파손 | 8–12개의 높은 사인 블립(3–6kHz) 랜덤 + 유리알 굴림 |
 | 목재 파편 | 짧은 노이즈 스냅 + 나무 두드림 |
 | 붕괴 성공 | 3음 상승(마림바) + 크레인 벨 + 관중 "오오" 대신 저음 브라스 1회 |
 | UI | 부착 "딸깍", 삭제 "툭", 버튼 "틱" |
